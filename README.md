@@ -2,12 +2,12 @@
 
 Dự án học Rust, rồi học [Rattle](https://github.com/anthropics/rattle), qua cùng một bài toán: chuyển tiền giữa các tài khoản mà không làm sai tổng. Rust kiểm tra bằng test, Rattle kiểm tra bằng chứng minh.
 
-**Trạng thái:** mới có kế hoạch, chưa có code.
+**Trạng thái:** phần Rust chạy được, phần Rattle chưa bắt đầu.
 
 ## Các phần
 
-- [ ] **`core/`**: lõi Rust, không đọc ghi file, có unit test
-- [ ] **`cli/`**: lệnh `ledger`, lưu dữ liệu vào file
+- [x] **`core/`**: lõi Rust, không đọc ghi file, có unit test
+- [x] **`cli/`**: lệnh `ledger`, lưu dữ liệu vào file
 - [ ] **`rattle/README.md`**: cách dựng Rattle trên Linux x86-64
 - [ ] **`rattle/`**: hàm chuyển tiền có chứng minh
 
@@ -19,15 +19,21 @@ Dự án học Rust, rồi học [Rattle](https://github.com/anthropics/rattle),
 - Chuyển tiền bị từ chối khi số tiền bằng 0, chuyển cho chính mình, tài khoản không tồn tại hoặc thiếu tiền.
 - Thao tác bị từ chối không làm thay đổi số dư.
 
-## Dòng lệnh dự kiến
+## Dùng thử
 
-```text
+Cần Rust 1.89 trở lên.
+
+```sh
+cargo install --path cli
+
 ledger so-cai.txt open an
 ledger so-cai.txt open binh
 ledger so-cai.txt deposit an 100000
 ledger so-cai.txt transfer an binh 25000
 ledger so-cai.txt balances
 ```
+
+Chạy test: `cargo test --workspace`
 
 File dữ liệu là nhật ký chỉ ghi thêm, mỗi dòng một thao tác. Mở file lên thì chạy lại từng dòng để tính số dư.
 
