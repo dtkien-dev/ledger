@@ -40,10 +40,15 @@ fn print_balances(path: &str) -> Result<(), Box<dyn Error>> {
 }
 
 fn record(path: &str, operation: &[&str]) -> Result<(), Box<dyn Error>> {
+    let creates = operation[0] == "open";
+    if creates {
+        // Thử trên sổ trống trước, để lệnh sai không để lại file rỗng.
+        apply(&mut Ledger::default(), operation)?;
+    }
     let mut file = OpenOptions::new()
         .read(true)
         .append(true)
-        .create(operation[0] == "open")
+        .create(creates)
         .open(path)?;
     // Khóa trước khi đọc, để hai lệnh chạy cùng lúc không tiêu cùng một số dư.
     file.lock()?;

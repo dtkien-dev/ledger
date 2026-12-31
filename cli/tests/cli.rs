@@ -72,11 +72,14 @@ fn damaged_files_are_reported_and_left_alone() {
 }
 
 #[test]
-fn only_open_creates_the_file() {
+fn only_a_valid_open_creates_the_file() {
     let path = new_path("missing");
-    fails(&path, "balances");
-    fails(&path, "deposit an 5");
-    assert!(!path.exists());
+    for operation in ["balances", "deposit an 5", "open", "open ", "open an binh"] {
+        fails(&path, operation);
+        assert!(!path.exists(), "{operation:?}");
+    }
+    ok(&path, "open an");
+    assert!(path.exists());
 }
 
 #[test]
